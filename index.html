@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instituto Ponto de Partida — cuidar de quem cuida da infância</title>
+<meta name="description" content="Organização sem fins lucrativos dedicada ao cuidado integral de professores da rede pública. Formação humanizada, escuta e fortalecimento docente.">
+<link rel="icon" type="image/png" href="assets/img/icone-laranja.png">
+
+<style>
+@font-face { font-family: 'Borel'; src: url('assets/fonts/Borel-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Rethink Sans'; src: url('assets/fonts/RethinkSans-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Rethink Sans'; src: url('assets/fonts/RethinkSans-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Rethink Sans'; src: url('assets/fonts/RethinkSans-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Rethink Sans'; src: url('assets/fonts/RethinkSans-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Rethink Sans'; src: url('assets/fonts/RethinkSans-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Rethink Sans'; src: url('assets/fonts/RethinkSans-ExtraBold.ttf') format('truetype'); font-weight: 800; font-display: swap; }
+
+:root {
+  --off-white: #F3ECE5; --azul: #BCD1D8; --amarelo: #F0BA60;
+  --laranja: #D5681E; --vinho: #7B1722; --preto: #212222;
+  --cinza: #5A5A5A; --cinza-claro: #B8B0A8;
+  --font-titulo: 'Borel', cursive;
+  --font-texto: 'Rethink Sans', system-ui, -apple-system, sans-serif;
+  --max: 1200px; --pad: clamp(20px, 4vw, 48px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font-texto); font-size: 17px; line-height: 1.6; color: var(--preto); background: var(--off-white); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+img { max-width: 100%; display: block; height: auto; }
+a { color: inherit; }
+button { font: inherit; cursor: pointer; border: none; background: none; }
+ul { list-style: none; padding: 0; margin: 0; }
+
+.header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(243, 236, 229, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(123, 23, 34, 0.08); transition: padding .3s ease; }
+.header__inner { max-width: var(--max); margin: 0 auto; padding: 12px var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.header__logo { display: flex; align-items: center; }
+.header__logo img { height: 88px; width: auto; }
+.nav { display: flex; align-items: center; gap: 4px; }
+.nav__list { display: flex; gap: 4px; }
+.nav__link { padding: 10px 14px; text-decoration: none; color: var(--preto); font-weight: 500; font-size: 15px; border-radius: 999px; transition: background .2s, color .2s; }
+.nav__link:hover { background: rgba(213, 104, 30, 0.08); color: var(--laranja); }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s; cursor: pointer; white-space: nowrap; }
+.btn--primary { background: var(--laranja); color: white; box-shadow: 0 4px 16px rgba(213, 104, 30, 0.25); }
+.btn--primary:hover { background: var(--vinho); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(123, 23, 34, 0.3); }
+.btn--secondary { background: transparent; color: var(--vinho); border: 2px solid var(--vinho); }
+.btn--secondary:hover { background: var(--vinho); color: white; }
+.btn--white { background: white; color: var(--vinho); }
+.btn--white:hover { background: var(--amarelo); color: var(--vinho); }
+.btn .arrow { transition: transform .2s; }
+.btn:hover .arrow { transform: translateX(4px); }
+
+.menu-toggle { display: none; padding: 8px; }
+.menu-toggle span { display: block; width: 26px; height: 2px; background: var(--vinho); margin: 6px 0; transition: transform .3s, opacity .3s; }
+.menu-toggle.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+.menu-toggle.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 120px var(--pad) 80px; overflow: hidden; background: radial-gradient(ellipse at 80% 20%, rgba(188, 209, 216, 0.4) 0%, transparent 50%), radial-gradient(ellipse at 10% 80%, rgba(240, 186, 96, 0.25) 0%, transparent 50%), var(--off-white); }
+.hero::before { content: ''; position: absolute; right: -12%; top: 15%; width: 40%; max-width: 400px; aspect-ratio: 1; background: url('assets/img/pattern.png') no-repeat center / contain; opacity: .15; pointer-events: none; z-index: 0; }
+.hero__inner { position: relative; max-width: var(--max); margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+.hero__eyebrow { display: inline-block; padding: 6px 16px; background: rgba(123, 23, 34, 0.08); color: var(--vinho); border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 24px; }
+.hero__title { font-family: var(--font-titulo); font-size: clamp(40px, 5.4vw, 68px); line-height: 1.1; color: var(--vinho); margin: 0 0 28px; font-weight: 400; }
+.hero__title em { color: var(--laranja); font-style: normal; }
+.hero__title span, .hero__title em { display: block; }
+.hero__subtitle { font-size: clamp(18px, 1.6vw, 22px); color: var(--preto); max-width: 560px; margin: 0 0 40px; line-height: 1.5; }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 16px; }
+.hero__visual { position: relative; text-align: center; }
+.hero__visual img { max-width: 560px; width: 100%; margin: 0 auto; border-radius: 28px; box-shadow: 0 30px 60px rgba(123, 23, 34, 0.18); height: auto; }
+
+.manifesto-bar { background: var(--vinho); color: var(--off-white); padding: 80px var(--pad); text-align: center; position: relative; overflow: hidden; }
+.manifesto-bar::before { content: ''; position: absolute; inset: 0; background: url('assets/img/pattern2.png') no-repeat center / cover; opacity: .08; }
+.manifesto-bar p { position: relative; font-family: var(--font-titulo); font-size: clamp(32px, 5vw, 56px); line-height: 1.2; color: var(--amarelo); max-width: 1000px; margin: 0 auto; font-weight: 400; }
+
+.section { padding: 100px var(--pad); position: relative; }
+.section__inner { max-width: var(--max); margin: 0 auto; }
+.section__eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--laranja); margin-bottom: 16px; }
+.section__title { font-family: var(--font-titulo); font-size: clamp(36px, 5vw, 64px); line-height: 1.1; color: var(--vinho); margin: 0 0 24px; font-weight: 400; max-width: 18ch; }
+.section__title--wide { max-width: none; }
+.section__title--wide span { display: block; }
+.section__lead { font-size: clamp(17px, 1.4vw, 20px); max-width: 65ch; margin: 0 0 40px; color: var(--preto); }
+
+.sobre { background: var(--off-white); }
+.sobre__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.sobre__visual { position: relative; }
+.sobre__visual img { border-radius: 24px; box-shadow: 0 30px 60px rgba(33, 34, 34, 0.12); }
+.sobre__visual::after { content: ''; position: absolute; bottom: -20px; right: -20px; width: 120px; height: 120px; background: var(--amarelo); border-radius: 50%; z-index: -1; }
+.sobre__manifesto p { font-size: 17px; margin: 0 0 18px; line-height: 1.7; }
+.sobre__manifesto p:first-child::first-letter { font-family: var(--font-titulo); font-size: 4em; float: left; line-height: .85; margin: 6px 12px 0 0; color: var(--laranja); }
+.sobre__quote { font-family: var(--font-titulo); font-size: clamp(22px, 2.4vw, 30px); color: var(--vinho); margin: 32px 0 0; padding-top: 24px; border-top: 2px solid var(--amarelo); line-height: 1.3; }
+
+.pilares { background: linear-gradient(180deg, var(--off-white) 0%, white 100%); text-align: center; }
+.pilares__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; }
+.pilar { background: white; padding: 40px 28px; border-radius: 24px; text-align: left; border: 1px solid rgba(123, 23, 34, 0.06); transition: transform .3s, box-shadow .3s; position: relative; overflow: hidden; }
+.pilar:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(123, 23, 34, 0.1); }
+.pilar__bullet { width: 14px; height: 14px; border-radius: 50%; margin-bottom: 20px; display: block; }
+.pilar:nth-child(1) .pilar__bullet { background: var(--azul); }
+.pilar:nth-child(2) .pilar__bullet { background: var(--laranja); }
+.pilar:nth-child(3) .pilar__bullet { background: var(--vinho); }
+.pilar:nth-child(4) .pilar__bullet { background: var(--amarelo); }
+.pilar h3 { font-family: var(--font-titulo); font-size: 28px; color: var(--vinho); margin: 0 0 12px; font-weight: 400; }
+.pilar:nth-child(1) h3 { color: #6F8B96; }
+.pilar:nth-child(2) h3 { color: var(--laranja); }
+.pilar:nth-child(3) h3 { color: var(--vinho); }
+.pilar:nth-child(4) h3 { color: #BD8534; }
+.pilar p { font-size: 15px; margin: 0; line-height: 1.6; }
+.section__center { text-align: center; }
+.section__center .section__title, .section__center .section__lead { margin-left: auto; margin-right: auto; }
+
+.formacoes { background: var(--azul); position: relative; overflow: hidden; }
+.formacoes::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: rgba(255,255,255,0.3); border-radius: 50%; }
+.formacoes .section__title, .formacoes .section__eyebrow { color: var(--vinho); }
+.programas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.programa { background: white; border-radius: 24px; padding: 36px 32px; display: flex; flex-direction: column; position: relative; transition: transform .3s, box-shadow .3s; }
+.programa:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(33,34,34,0.12); }
+.programa__icon { width: 64px; height: 64px; margin-bottom: 20px; object-fit: contain; }
+.programa h3 { font-family: var(--font-titulo); font-size: 30px; color: var(--vinho); margin: 0 0 16px; font-weight: 400; line-height: 1.15; }
+.programa__meta { margin: 16px 0; padding: 16px 0; border-top: 1px solid rgba(123,23,34,0.1); border-bottom: 1px solid rgba(123,23,34,0.1); font-size: 14px; color: var(--cinza); }
+.programa__meta p { margin: 4px 0; }
+.programa__meta strong { color: var(--vinho); font-weight: 600; }
+.programa p { font-size: 15px; line-height: 1.6; margin: 0 0 12px; }
+.programa__cta { margin-top: auto; padding-top: 20px; }
+.programa__cta a { font-weight: 700; color: var(--laranja); text-decoration: none; font-size: 15px; }
+.programa__cta a:hover { color: var(--vinho); }
+.principios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 48px 0 0; padding: 40px; background: rgba(255,255,255,0.5); border-radius: 24px; backdrop-filter: blur(10px); }
+.principio strong { display: block; font-family: var(--font-titulo); font-size: 20px; color: var(--vinho); margin-bottom: 8px; font-weight: 400; }
+.principio p { font-size: 15px; margin: 0; line-height: 1.5; }
+
+.impacto { background: var(--off-white); }
+.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 56px 0; padding: 56px 40px; background: white; border-radius: 32px; box-shadow: 0 20px 50px rgba(33,34,34,0.08); }
+.numero { text-align: center; }
+.numero__valor { font-family: var(--font-titulo); font-size: clamp(48px, 5vw, 72px); color: var(--laranja); font-weight: 400; line-height: 1; display: block; margin-bottom: 12px; }
+.numero__label { font-size: 14px; font-weight: 600; color: var(--preto); line-height: 1.4; }
+.depoimentos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.depoimento { background: white; border-radius: 24px; padding: 36px 32px; border-left: 6px solid var(--amarelo); position: relative; }
+.depoimento::before { content: '"'; position: absolute; top: -20px; left: 24px; font-family: var(--font-titulo); font-size: 100px; color: var(--amarelo); line-height: 1; }
+.depoimento p { font-size: 16px; font-style: italic; color: var(--vinho); margin: 12px 0 20px; line-height: 1.5; position: relative; }
+.depoimento__autor { font-size: 13px; color: var(--cinza); font-style: normal; border-top: 1px solid rgba(123,23,34,0.1); padding-top: 16px; }
+.depoimento__autor strong { color: var(--preto); display: block; }
+
+.apoiar { background: linear-gradient(180deg, var(--vinho) 0%, #5C111B 100%); color: var(--off-white); position: relative; overflow: hidden; }
+.apoiar::before { content: ''; position: absolute; inset: 0; background: url('assets/img/pattern.png') no-repeat right -100px bottom -100px / 600px; opacity: .08; }
+.apoiar .section__inner { position: relative; }
+.apoiar .section__title, .apoiar .section__eyebrow { color: var(--amarelo); }
+.apoiar .section__lead { color: var(--off-white); opacity: .9; }
+.apoio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+.apoio-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 40px 32px; backdrop-filter: blur(10px); transition: transform .3s, background .3s; }
+.apoio-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.1); }
+.apoio-card h3 { font-family: var(--font-titulo); font-size: 32px; color: var(--amarelo); margin: 0 0 16px; font-weight: 400; }
+.apoio-card ul { margin: 16px 0 24px; }
+.apoio-card li { padding: 10px 0 10px 28px; position: relative; font-size: 15px; line-height: 1.5; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.apoio-card li::before { content: ''; position: absolute; left: 0; top: 18px; width: 14px; height: 14px; background: url('assets/img/icone-amarelo.png') center / contain no-repeat; }
+.apoio-card li:last-child { border-bottom: none; }
+.apoio-card p { font-size: 15px; line-height: 1.6; margin: 0 0 16px; opacity: .9; }
+.apoio-valores { display: flex; gap: 16px; flex-wrap: wrap; margin: 24px 0; }
+.apoio-valor { flex: 1; min-width: 100px; padding: 16px; background: rgba(240,186,96,0.12); border: 1px solid rgba(240,186,96,0.3); border-radius: 16px; text-align: center; }
+.apoio-valor strong { display: block; font-family: var(--font-titulo); font-size: 28px; color: var(--amarelo); font-weight: 400; }
+.apoio-valor span { font-size: 12px; opacity: .8; }
+
+.contato { background: var(--off-white); }
+.contato__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-top: 48px; }
+.form { background: white; padding: 40px; border-radius: 24px; box-shadow: 0 10px 30px rgba(33,34,34,0.06); }
+.form__group { margin-bottom: 20px; }
+.form label { display: block; font-size: 13px; font-weight: 700; color: var(--vinho); margin-bottom: 6px; letter-spacing: .04em; text-transform: uppercase; }
+.form input, .form select, .form textarea { width: 100%; padding: 12px 16px; border: 1.5px solid rgba(123,23,34,0.12); border-radius: 12px; font-family: inherit; font-size: 15px; background: var(--off-white); color: var(--preto); transition: border-color .2s, background .2s; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--laranja); background: white; }
+.form textarea { min-height: 120px; resize: vertical; }
+.form button { width: 100%; justify-content: center; margin-top: 8px; }
+.canais { padding: 0 8px; }
+.canal { padding: 24px 0; border-bottom: 1px solid rgba(123,23,34,0.1); }
+.canal:first-child { padding-top: 0; }
+.canal:last-child { border-bottom: none; }
+.canal h4 { font-family: var(--font-titulo); font-size: 22px; color: var(--vinho); margin: 0 0 8px; font-weight: 400; }
+.canal a { color: var(--laranja); text-decoration: none; font-weight: 600; }
+.canal a:hover { text-decoration: underline; }
+.canal p { margin: 0; font-size: 15px; }
+.redes { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+.rede { padding: 10px 18px; background: white; border: 1.5px solid var(--vinho); border-radius: 999px; text-decoration: none; color: var(--vinho); font-weight: 600; font-size: 14px; transition: all .2s; }
+.rede:hover { background: var(--vinho); color: white; }
+
+.newsletter { background: var(--amarelo); padding: 80px var(--pad); }
+.newsletter__inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.newsletter h3 { font-family: var(--font-titulo); font-size: clamp(28px, 3vw, 40px); color: var(--vinho); margin: 0 0 12px; line-height: 1.15; font-weight: 400; }
+.newsletter p { margin: 0; font-size: 15px; }
+.newsletter__form { display: flex; gap: 8px; flex-wrap: wrap; }
+.newsletter__form input { flex: 1; min-width: 200px; padding: 14px 20px; border: none; border-radius: 999px; font-family: inherit; font-size: 15px; background: white; }
+.newsletter__form button { padding: 14px 28px; background: var(--vinho); color: white; border-radius: 999px; font-weight: 700; font-size: 15px; transition: background .2s; }
+.newsletter__form button:hover { background: var(--preto); }
+
+.footer { background: var(--preto); color: var(--off-white); padding: 80px var(--pad) 32px; }
+.footer__inner { max-width: var(--max); margin: 0 auto; }
+.footer__top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer__brand img { height: 56px; margin-bottom: 20px; }
+.footer__brand p { font-family: var(--font-titulo); font-size: 22px; color: var(--amarelo); line-height: 1.3; margin: 0 0 12px; max-width: 22ch; }
+.footer__brand small { font-size: 13px; opacity: .7; line-height: 1.5; display: block; }
+.footer h5 { font-family: var(--font-texto); font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--amarelo); margin: 0 0 16px; }
+.footer ul { display: flex; flex-direction: column; gap: 8px; }
+.footer a { color: var(--off-white); text-decoration: none; font-size: 14px; opacity: .8; transition: opacity .2s, color .2s; }
+.footer a:hover { opacity: 1; color: var(--amarelo); }
+.footer__bottom { padding-top: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px; opacity: .7; }
+
+.sobre__pergunta { font-family: var(--font-titulo); font-size: clamp(28px, 3vw, 40px); color: var(--laranja); margin: 32px 0 0; line-height: 1.2; font-weight: 400; }
+.manifesto-blocos { max-width: 880px; margin: 64px auto 0; padding: 48px; background: white; border-radius: 24px; box-shadow: 0 20px 50px rgba(33,34,34,0.06); }
+.manifesto-blocos p { font-size: 17px; line-height: 1.7; margin: 0 0 18px; }
+.manifesto-blocos p strong { color: var(--vinho); font-weight: 700; font-size: 19px; display: inline-block; margin: 12px 0 4px; }
+.manifesto-blocos .sobre__quote { margin-top: 32px; }
+
+/* Propósito */
+.proposito { background: linear-gradient(180deg, white 0%, var(--off-white) 100%); }
+.proposito__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+.proposito__card { background: white; padding: 40px 32px; border-radius: 24px; border-left: 6px solid var(--amarelo); transition: transform .3s, box-shadow .3s; }
+.proposito__card:nth-child(2) { border-left-color: var(--laranja); }
+.proposito__card:nth-child(3) { border-left-color: var(--vinho); }
+.proposito__card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(33,34,34,0.08); }
+.proposito__card h3 { font-family: var(--font-titulo); font-size: 30px; color: var(--vinho); margin: 0 0 16px; font-weight: 400; }
+.proposito__card p { font-size: 15px; line-height: 1.6; margin: 0; }
+
+/* História */
+.historia { background: var(--off-white); position: relative; overflow: hidden; }
+.historia::before { content: ''; position: absolute; top: 10%; left: -100px; width: 350px; height: 350px; background: url('assets/img/pattern.png') center / contain no-repeat; opacity: .12; }
+.historia__grid { position: relative; max-width: 800px; margin: 0 auto; }
+.historia__texto p { font-size: 17px; line-height: 1.75; margin: 0 0 20px; }
+.historia__texto p em { font-family: var(--font-titulo); font-size: 1.2em; color: var(--vinho); font-style: normal; }
+.historia__final { font-family: var(--font-titulo); font-size: clamp(22px, 2vw, 28px); color: var(--vinho); margin: 40px 0 0 !important; padding-top: 32px; border-top: 2px solid var(--amarelo); line-height: 1.4; }
+
+/* Equipe */
+.equipe { background: linear-gradient(180deg, var(--off-white) 0%, white 100%); }
+.equipe__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 56px; }
+.equipe__grid--3 { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.equipe__grid--3 .equipe__card { grid-template-columns: 1fr; text-align: center; padding: 36px 28px; gap: 16px; }
+.equipe__grid--3 .equipe__avatar { margin: 0 auto; width: 96px; height: 96px; font-size: 36px; }
+.equipe__grid--3 .equipe__bio { text-align: left; }
+.equipe__card { background: white; border-radius: 24px; padding: 40px; display: grid; grid-template-columns: 120px 1fr; gap: 32px; align-items: start; box-shadow: 0 10px 30px rgba(33,34,34,0.06); transition: transform .3s, box-shadow .3s; }
+.equipe__card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(33,34,34,0.12); }
+.equipe__avatar { width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-family: var(--font-titulo); font-size: 44px; font-weight: 400; box-shadow: 0 8px 20px rgba(33,34,34,0.15); }
+.equipe__info h3 { font-family: var(--font-titulo); font-size: 30px; color: var(--vinho); margin: 0 0 4px; font-weight: 400; line-height: 1.1; }
+.equipe__cargo { font-size: 13px; font-weight: 700; color: var(--laranja); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 16px; }
+.equipe__bio { font-size: 15px; line-height: 1.6; margin: 0 0 16px; color: var(--preto); }
+.equipe__frase { font-family: var(--font-titulo); font-size: 18px; color: var(--vinho); line-height: 1.4; margin: 0; padding-top: 16px; border-top: 1px solid rgba(123,23,34,0.1); font-style: italic; }
+.equipe__frase span { display: block; font-family: var(--font-texto); font-size: 13px; color: var(--cinza); font-style: normal; margin-top: 8px; }
+
+/* Banners */
+.banner { position: relative; width: 100%; overflow: hidden; }
+.banner--full { height: clamp(420px, 62vh, 620px); }
+.banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
+.banner__overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(123,23,34,0.0) 45%, rgba(123,23,34,0.65) 100%); display: flex; align-items: flex-end; justify-content: center; padding: 48px var(--pad); }
+.banner__overlay p { font-family: var(--font-titulo); font-size: clamp(24px, 3vw, 40px); color: var(--off-white); text-align: center; margin: 0; max-width: 800px; line-height: 1.25; text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
+
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.fade-in.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+  .fade-in { opacity: 1; transform: none; }
+}
+
+@media (max-width: 960px) {
+  .hero__inner { grid-template-columns: 1fr; text-align: center; }
+  .hero__visual img { max-width: 320px; }
+  .hero__subtitle { margin-left: auto; margin-right: auto; }
+  .hero__ctas { justify-content: center; }
+  .sobre__grid { grid-template-columns: 1fr; gap: 48px; }
+  .sobre__visual { max-width: 480px; margin: 0 auto; }
+  .pilares__grid { grid-template-columns: repeat(2, 1fr); }
+  .programas { grid-template-columns: 1fr; }
+  .principios { grid-template-columns: 1fr; }
+  .numeros { grid-template-columns: repeat(2, 1fr); padding: 40px 24px; gap: 32px 16px; }
+  .depoimentos { grid-template-columns: 1fr; }
+  .apoio-grid { grid-template-columns: 1fr; }
+  .contato__grid { grid-template-columns: 1fr; gap: 40px; }
+  .newsletter__inner { grid-template-columns: 1fr; gap: 24px; text-align: center; }
+  .footer__top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .proposito__grid { grid-template-columns: 1fr; }
+  .equipe__grid, .equipe__grid--3 { grid-template-columns: 1fr; }
+  .equipe__card { grid-template-columns: 100px 1fr; gap: 24px; padding: 32px; }
+  .equipe__avatar { width: 100px; height: 100px; font-size: 38px; }
+  .manifesto-blocos { padding: 32px; margin-top: 48px; }
+}
+
+@media (max-width: 720px) {
+  .nav { display: none; }
+  .nav.is-open { display: flex; position: absolute; top: 100%; left: 0; right: 0; background: var(--off-white); padding: 20px var(--pad); flex-direction: column; align-items: stretch; border-bottom: 1px solid rgba(123,23,34,0.08); box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+  .nav.is-open .nav__list { flex-direction: column; gap: 0; }
+  .nav.is-open .nav__link { padding: 14px 16px; border-radius: 12px; }
+  .nav.is-open .btn { margin-top: 12px; justify-content: center; }
+  .menu-toggle { display: block; }
+  .header__inner > .btn { display: none; }
+  .nav.is-open .btn { display: inline-flex; }
+  .section { padding: 64px var(--pad); }
+  .hero { padding: 100px var(--pad) 60px; min-height: auto; }
+  .pilares__grid { grid-template-columns: 1fr; }
+  .footer__top { grid-template-columns: 1fr; gap: 32px; }
+  .footer__bottom { flex-direction: column; align-items: flex-start; }
+  .equipe__card { grid-template-columns: 1fr; text-align: center; }
+  .equipe__avatar { margin: 0 auto; }
+  .manifesto-blocos { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header__inner">
+    <a href="#topo" class="header__logo" aria-label="Instituto Ponto de Partida — início">
+      <img src="assets/img/logo-central.png" alt="Instituto Ponto de Partida">
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" aria-label="Principal">
+      <ul class="nav__list">
+        <li><a href="#sobre" class="nav__link">Sobre</a></li>
+        <li><a href="#formacoes" class="nav__link">Formações</a></li>
+        <li><a href="#apoiar" class="nav__link">Como apoiar</a></li>
+        <li><a href="#contato" class="nav__link">Contato</a></li>
+      </ul>
+      <a href="#apoiar" class="btn btn--primary">Apoiar agora</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="topo">
+  <div class="hero__inner">
+    <div class="hero__content fade-in">
+      <span class="hero__eyebrow">Cuidado integral de professores da rede pública</span>
+      <h1 class="hero__title"><span>Cuidar</span><span>de quem cuida</span><em>da infância.</em></h1>
+      <p class="hero__subtitle">O Instituto Ponto de Partida existe para fortalecer professores da rede pública, porque acreditamos que toda transformação começa na educação.</p>
+      <div class="hero__ctas">
+        <a href="#sobre" class="btn btn--primary">Conheça o Instituto <span class="arrow">→</span></a>
+        <a href="#apoiar" class="btn btn--secondary">Quero apoiar o trabalho</a>
+      </div>
+    </div>
+    <div class="hero__visual fade-in">
+      <img src="assets/img/mockup-hero.jpeg" alt="Professora em sala de aula com crianças">
+    </div>
+  </div>
+</section>
+
+<section class="manifesto-bar">
+  <p>Porque proteger a infância começa cuidando de quem cuida.</p>
+</section>
+
+<section class="section sobre" id="sobre">
+  <div class="section__inner">
+    <span class="section__eyebrow">Sobre o Instituto</span>
+    <h2 class="section__title section__title--wide"><span>Quem está na origem de tudo</span><span>merece cuidado.</span></h2>
+    <p class="section__lead" style="margin-bottom: 56px;">O Instituto Ponto de Partida é uma organização sem fins lucrativos dedicada ao cuidado integral de professores da rede pública. Existimos para ser, na vida desses educadores, o ponto de partida que muitos nunca tiveram: um lugar de escuta, fortalecimento e possibilidade.</p>
+
+    <div class="sobre__grid">
+      <div class="sobre__visual fade-in">
+        <img src="assets/img/maos-amarelo-vinho.png" alt="Mãos dadas, encontro entre educador e aprendiz">
+      </div>
+      <div class="sobre__manifesto fade-in">
+        <p>O Instituto Ponto de Partida nasce de uma percepção simples e urgente: um professor pode transformar a vida de dezenas, centenas, às vezes milhares de crianças ao longo da sua trajetória.</p>
+        <p>Quem educa não transmite apenas conteúdos. Um professor atento pode fortalecer a autoestima de uma criança, perceber sinais de sofrimento, interromper ciclos de violência, ensinar respeito, criar pertencimento e mudar destinos inteiros.</p>
+        <p class="sobre__pergunta">Mas quem cuida de quem educa?</p>
+      </div>
+    </div>
+
+    <div class="manifesto-blocos fade-in">
+      <p>Todos os dias, milhares de professores entram em sala de aula carregando responsabilidades imensas: formar, orientar, acolher, proteger. São profissionais que lidam diariamente com demandas emocionais, conflitos, sobrecarga e expectativas cada vez maiores, muitas vezes sem apoio, sem escuta e sem ferramentas para sustentar a própria saúde emocional.</p>
+      <p>Hoje, professores estão entre as categorias profissionais com maiores índices de adoecimento psíquico no Brasil. Ansiedade, exaustão emocional, burnout e afastamentos por sofrimento mental fazem parte da realidade de muitos educadores. E quando um professor adoece, isso também atravessa cada criança em sala de aula.</p>
+      <p><strong>O Instituto Ponto de Partida nasce para mudar essa realidade.</strong></p>
+      <p>Acreditamos que cuidar do professor é uma forma concreta de proteger a infância. Porque crianças precisam de adultos emocionalmente disponíveis, conscientes do seu papel e preparados para construir relações seguras, respeitosas e humanas.</p>
+      <p>Quando um educador encontra acolhimento, formação humana e suporte real, ele fortalece sua prática e amplia seu impacto na vida de cada criança.</p>
+      <p class="sobre__quote">O professor não é apenas quem ensina conteúdos. Ele é presença, referência, vínculo e possibilidade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NOSSO PROPÓSITO -->
+<section class="section proposito">
+  <div class="section__inner">
+    <span class="section__eyebrow">Nosso propósito</span>
+    <h2 class="section__title section__title--wide"><span>Por que existimos</span><span>e como caminhamos.</span></h2>
+    <div class="proposito__grid">
+      <article class="proposito__card fade-in">
+        <h3>Por que existimos</h3>
+        <p>Porque acreditamos que cuidar de quem cuida é uma das formas mais profundas de proteger a infância.</p>
+      </article>
+      <article class="proposito__card fade-in">
+        <h3>Como fazemos</h3>
+        <p>Com formação continuada de professores, escuta ativa, comunidade de educadores e materiais práticos, tudo desenhado para a realidade da escola pública.</p>
+      </article>
+      <article class="proposito__card fade-in">
+        <h3>Para quem</h3>
+        <p>Professoras e professores da rede pública e privada, gestores escolares, secretarias de educação e demais profissionais envolvidos na promoção do cuidado, da educação e da proteção da infância.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section pilares section__center">
+  <div class="section__inner">
+    <span class="section__eyebrow">O que nos sustenta</span>
+    <h2 class="section__title section__title--wide"><span>Os valores que guiam</span><span>o nosso caminho.</span></h2>
+    <p class="section__lead">Quatro princípios que organizam cada formação, cada encontro e cada conversa do Instituto.</p>
+    <div class="pilares__grid">
+      <article class="pilar fade-in">
+        <span class="pilar__bullet"></span>
+        <h3>Humanização</h3>
+        <p>Colocamos a pessoa antes do papel. Antes do plano de aula, do sistema, do indicador, vem o ser humano que ensina e o ser humano que aprende.</p>
+      </article>
+      <article class="pilar fade-in">
+        <span class="pilar__bullet"></span>
+        <h3>Criatividade</h3>
+        <p>Acreditamos que ensinar é um ato criativo. Estimulamos novas formas de olhar, de propor e de construir caminhos para a sala de aula.</p>
+      </article>
+      <article class="pilar fade-in">
+        <span class="pilar__bullet"></span>
+        <h3>Intencionalidade</h3>
+        <p>Cada formação, encontro e material é pensado com propósito. Cuidar exige presença, e presença exige escolha.</p>
+      </article>
+      <article class="pilar fade-in">
+        <span class="pilar__bullet"></span>
+        <h3>Impacto Social</h3>
+        <p>Ao cuidar de quem educa, ajudamos a ampliar redes de proteção à infância dentro das escolas. Cada professor fortalecido pode impactar centenas de crianças ao longo da sua trajetória.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER VÍNCULO -->
+<section class="banner banner--full" aria-hidden="true">
+  <img src="assets/img/mockup-vinculo.jpeg" alt="">
+  <div class="banner__overlay">
+    <p>"E para nós, a origem é quem educa."</p>
+  </div>
+</section>
+
+<!-- NOSSA HISTÓRIA -->
+<section class="section historia">
+  <div class="section__inner">
+    <div class="historia__grid">
+      <div class="historia__texto fade-in">
+        <span class="section__eyebrow">Nossa história</span>
+        <h2 class="section__title section__title--wide"><span>Nasceu de uma pergunta</span><span>que insistia em ficar.</span></h2>
+        <p>O Instituto Ponto de Partida nasceu antes mesmo de existir oficialmente. Nasceu de perceber o quanto professores são agentes de transformação e esperança na vida de tantas crianças do nosso país.</p>
+        <p>Mas uma pergunta insistia em permanecer: <em>quem cuida de quem cuida?</em></p>
+        <p>Ao longo dos anos, vimos professores carregando uma das responsabilidades mais importantes da sociedade: acolher, ensinar, orientar, perceber dores silenciosas, incentivar sonhos e ajudar a formar seres humanos. O professor apresenta o mundo para quem acabou de chegar. E muitas vezes faz isso enquanto também enfrenta cansaço, sobrecarga emocional, falta de apoio e solidão.</p>
+        <p>Acreditamos que não existe infância protegida sem adultos preparados emocionalmente para sustentar essa missão.</p>
+        <p>Sonhamos com escolas onde crianças possam aprender em ambientes seguros, humanos e respeitosos. Mas também sonhamos com escolas onde professores possam trabalhar com dignidade, apoio, escuta e pertencimento.</p>
+        <p>Foi desse sonho, e dessa urgência, que nasceu o Instituto Ponto de Partida.</p>
+        <p class="historia__final">Ainda estamos escrevendo os primeiros capítulos da nossa história. Mas acreditamos profundamente que toda transformação social começa quando alguém decide cuidar da origem. E para nós, a origem é quem educa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUEM FAZ ACONTECER -->
+<section class="section equipe">
+  <div class="section__inner">
+    <span class="section__eyebrow">Quem faz acontecer</span>
+    <h2 class="section__title section__title--wide"><span>As pessoas por trás</span><span>do cuidado.</span></h2>
+    <p class="section__lead">Uma equipe que escolheu, todos os dias, colocar o professor no centro.</p>
+
+    <div class="equipe__grid equipe__grid--3">
+      <article class="equipe__card fade-in">
+        <div class="equipe__avatar" style="background: var(--vinho);">
+          <span>P</span>
+        </div>
+        <div class="equipe__info">
+          <h3>[Nome da Presidente]</h3>
+          <p class="equipe__cargo">Presidente</p>
+          <p class="equipe__bio">Licenciada em Física e mestre em Avaliação Educacional pela UFRJ. Soma 50 anos de magistério em escolas particulares, estaduais e no Colégio Militar do Rio de Janeiro (CMRJ), com experiência em sala de aula, coordenação pedagógica do Ensino Médio e assessoria de direção. Atua há décadas com formação de professores em projetos como o Projeto Fundão e o EDUCOM, o primeiro projeto brasileiro voltado ao desenvolvimento de software educacional, e tem experiência com alunos da educação especial.</p>
+          <p class="equipe__frase">"[Frase pessoal sobre educação e cuidado.]"</p>
+        </div>
+      </article>
+
+      <article class="equipe__card fade-in">
+        <div class="equipe__avatar" style="background: var(--laranja);">
+          <span>BM</span>
+        </div>
+        <div class="equipe__info">
+          <h3>Bianca de Moraes</h3>
+          <p class="equipe__cargo">Secretária Executiva</p>
+          <p class="equipe__bio">Advogada, pós-graduada em Neuroeducação e em Educação Positiva. Certificada pela Positive Discipline Association e em Educação Emocional, Sexual e Prevenção ao Abuso.</p>
+          <p class="equipe__frase">"Educação não transforma o mundo. Educação muda as pessoas. Pessoas transformam o mundo." <span>— Paulo Freire</span></p>
+        </div>
+      </article>
+
+      <article class="equipe__card fade-in">
+        <div class="equipe__avatar" style="background: var(--amarelo); color: var(--vinho);">
+          <span>NM</span>
+        </div>
+        <div class="equipe__info">
+          <h3>Natalia Marcelino</h3>
+          <p class="equipe__cargo">Conselheira</p>
+          <p class="equipe__bio">Há 22 anos atua em áreas ligadas à gestão de pessoas. Mentora em comunicação intencional, ajuda mulheres multifuncionais a organizarem a própria vida a partir da forma como se comunicam, com o mundo e consigo mesmas. Acredita que toda transformação real começa de dentro para fora.</p>
+          <p class="equipe__frase">"Porque comunicar é viver com intenção."</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section formacoes" id="formacoes">
+  <div class="section__inner" style="position: relative; z-index: 1;">
+    <span class="section__eyebrow">O que fazemos</span>
+    <h2 class="section__title section__title--wide"><span>Formação que começa</span><span>pelo cuidado.</span></h2>
+    <p class="section__lead">Nossos programas são pensados para fortalecer o professor inteiro, o profissional, mas também o ser humano que ele é. Aqui, formação não é só técnica: é escuta, troca e construção conjunta.</p>
+
+    <div class="programas">
+      <article class="programa fade-in">
+        <img src="assets/img/icone-laranja.png" alt="" class="programa__icon">
+        <h3>Trilha Educador Inteiro</h3>
+        <p>Formação continuada que parte da escuta sobre o que pesa, o que move e o que encanta no chão da escola, e oferece ferramentas socioemocionais para sustentar a prática docente com mais inteireza.</p>
+        <div class="programa__meta">
+          <p><strong>Para quem:</strong> professores da educação básica da rede pública</p>
+          <p><strong>Carga horária:</strong> [X] encontros / [X] horas</p>
+          <p><strong>Formato:</strong> presencial, on-line ou híbrido</p>
+        </div>
+        <div class="programa__cta"><a href="#contato">Quero participar →</a></div>
+      </article>
+
+      <article class="programa fade-in">
+        <img src="assets/img/icone-amarelo.png" alt="" class="programa__icon">
+        <h3>Encontros de Escuta</h3>
+        <p>Encontros dirigidos por nossa equipe, pensados para acolher, organizar pensamentos e fortalecer redes entre professores que precisam de um espaço seguro para falar sobre o que vivem em sala.</p>
+        <div class="programa__meta">
+          <p><strong>Para quem:</strong> educadores da rede pública</p>
+          <p><strong>Carga horária:</strong> 1h30 por encontro</p>
+          <p><strong>Formato:</strong> presencial em [cidade]</p>
+        </div>
+        <div class="programa__cta"><a href="#contato">Reservar minha vaga →</a></div>
+      </article>
+
+      <article class="programa fade-in">
+        <img src="assets/img/icone-azul.png" alt="" class="programa__icon">
+        <h3>Formações para Escolas e Secretarias</h3>
+        <p>Formações desenhadas sob medida para a realidade da rede, com diagnóstico inicial, encontros formativos e materiais de apoio. Para gestores que querem formar suas equipes em educação humanizada.</p>
+        <div class="programa__meta">
+          <p><strong>Para quem:</strong> redes públicas, secretarias e escolas</p>
+          <p><strong>Carga horária:</strong> conforme o desenho do projeto</p>
+          <p><strong>Formato:</strong> combinado com a rede</p>
+        </div>
+        <div class="programa__cta"><a href="#contato">Quero levar para minha rede →</a></div>
+      </article>
+    </div>
+
+    <div class="principios">
+      <div class="principio">
+        <strong>Escuta antes do conteúdo</strong>
+        <p>Entendemos a realidade da escola e do professor antes de propor qualquer metodologia.</p>
+      </div>
+      <div class="principio">
+        <strong>Educação socioemocional como base</strong>
+        <p>O cuidado consigo e com o outro está no centro de cada encontro.</p>
+      </div>
+      <div class="principio">
+        <strong>Aplicabilidade real e prática</strong>
+        <p>Saímos da formação com algo concreto e promovemos práticas que geram impacto no dia a dia do professor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- (Bloco "Materiais de apoio" removido nesta versão inicial.) -->
+
+<!-- BANNER CAMISETA -->
+<section class="banner banner--full" aria-hidden="true">
+  <img src="assets/img/mockup-camiseta.jpeg" alt="">
+</section>
+
+<section class="section apoiar" id="apoiar">
+  <div class="section__inner">
+    <span class="section__eyebrow">Como apoiar</span>
+    <h2 class="section__title section__title--wide"><span>Cuidar de quem cuida</span><span>é um trabalho de muita gente.</span></h2>
+    <p class="section__lead">Quando você apoia o Instituto Ponto de Partida, você não financia uma ideia abstrata, você sustenta a formação de um professor real, que entra em sala de aula amanhã e leva esse cuidado adiante.</p>
+
+    <div class="apoio-grid">
+      <article class="apoio-card fade-in">
+        <h3>Para empresas</h3>
+        <p>Sua empresa pode patrocinar uma formação inteira, apoiar o trabalho do Instituto em uma rede pública específica ou criar uma parceria estratégica conosco.</p>
+        <ul>
+          <li>Patrocínio de programas com impacto real e mensurável</li>
+          <li>Parcerias estratégicas com áreas de ESG ou de impacto social</li>
+        </ul>
+        <a href="#contato" class="btn btn--white">Falar com parcerias <span class="arrow">→</span></a>
+      </article>
+
+      <article class="apoio-card fade-in">
+        <h3>Para você</h3>
+        <p>Pequenas contribuições mensais sustentam grandes redes de cuidado. Você escolhe o valor.</p>
+        <div class="apoio-valores">
+          <div class="apoio-valor"><strong>R$ 30</strong><span>Mantém [...]</span></div>
+          <div class="apoio-valor"><strong>R$ 60</strong><span>Apoia [...]</span></div>
+          <div class="apoio-valor"><strong>R$ 120</strong><span>Sustenta [...]</span></div>
+        </div>
+        <a href="#contato" class="btn btn--white">Apoiar mensalmente <span class="arrow">→</span></a>
+      </article>
+
+      <article class="apoio-card fade-in">
+        <h3>Voluntariado</h3>
+        <p>Você é educador, terapeuta, designer, comunicador ou advogado pro bono? Tem experiência que pode somar com o Instituto?</p>
+        <p style="font-style: italic; opacity: .9;">A gente adoraria ouvir de você.</p>
+        <a href="#contato" class="btn btn--white">Quero ser voluntário(a) <span class="arrow">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section contato" id="contato">
+  <div class="section__inner">
+    <span class="section__eyebrow">Contato</span>
+    <h2 class="section__title">Vamos conversar?</h2>
+    <p class="section__lead">Se você é professor, gestor, parceiro ou apenas alguém que se interessou pelo nosso trabalho, escreva pra gente. A gente lê tudo, e responde com o cuidado que esperamos no mundo.</p>
+
+    <div class="contato__grid">
+      <form class="form fade-in" onsubmit="event.preventDefault(); alert('Recebemos sua mensagem com carinho. Em breve entraremos em contato. (Conectar ao backend real)');">
+        <div class="form__group"><label for="nome">Nome</label><input type="text" id="nome" required></div>
+        <div class="form__group"><label for="email">E-mail</label><input type="email" id="email" required></div>
+        <div class="form__group">
+          <label for="tipo">Sou...</label>
+          <select id="tipo">
+            <option>Professor(a)</option>
+            <option>Gestor(a) escolar</option>
+            <option>Empresa parceira</option>
+            <option>Imprensa</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="form__group"><label for="msg">Sua mensagem</label><textarea id="msg" required></textarea></div>
+        <button type="submit" class="btn btn--primary">Enviar mensagem <span class="arrow">→</span></button>
+      </form>
+
+      <div class="canais fade-in">
+        <div class="canal"><h4>E-mail</h4><p>[a confirmar]</p></div>
+        <div class="canal"><h4>Endereço</h4><p>Av. Visconde de Albuquerque, 271 — Apt 501<br>Leblon — Rio de Janeiro/RJ<br>CEP 22.450-001</p></div>
+        <div class="canal"><h4>CNPJ</h4><p>65.905.025/0001-80</p></div>
+        <div class="canal">
+          <h4>Encontre a gente</h4>
+          <p>Onde vamos contando os bastidores das formações, partilhando histórias e abrindo turmas novas.</p>
+          <div class="redes">
+            <a href="https://www.instagram.com/instituto.pontodepartida/" target="_blank" rel="noopener" class="rede">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="assets/img/logo-horizontal-branco.png" alt="Instituto Ponto de Partida">
+        <p>Cuidar de quem cuida da infância. Esse é o nosso ponto de partida.</p>
+        <small>Organização sem fins lucrativos dedicada ao cuidado integral de professores da rede pública.</small>
+      </div>
+      <div>
+        <h5>Navegar</h5>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#formacoes">Formações</a></li>
+          <li><a href="#apoiar">Como apoiar</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Endereço</h5>
+        <ul>
+          <li>Av. Visconde de Albuquerque, 271 — Apt 501</li>
+          <li>Leblon — Rio de Janeiro/RJ</li>
+          <li>CEP 22.450-001</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Redes</h5>
+        <ul>
+          <li><a href="https://www.instagram.com/instituto.pontodepartida/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Instituto Ponto de Partida — CNPJ 65.905.025/0001-80</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.nav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('is-open');
+    toggle.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      toggle.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', false);
+    })
+  );
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  const header = document.querySelector('.header');
+  window.addEventListener('scroll', () => {
+    header.style.boxShadow = window.scrollY > 10 ? '0 4px 20px rgba(33,34,34,0.06)' : 'none';
+  });
+</script>
+
+</body>
+</html>
